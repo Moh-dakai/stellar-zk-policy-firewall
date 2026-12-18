@@ -1,0 +1,211 @@
+{
+  "artifact_version": 1,
+  "noir_version": "1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c",
+  "hash": "1238782810",
+  "abi": {
+    "abi_version": 1,
+    "parameters": [
+      {
+        "name": "vendor_id",
+        "type": {
+          "kind": "array",
+          "length": 32,
+          "type": {
+            "kind": "integer",
+            "sign": "unsigned",
+            "width": 8
+          }
+        },
+        "visibility": "private"
+      },
+      {
+        "name": "merkle_path",
+        "type": {
+          "kind": "array",
+          "length": 3,
+          "type": {
+            "kind": "array",
+            "length": 32,
+            "type": {
+              "kind": "integer",
+              "sign": "unsigned",
+              "width": 8
+            }
+          }
+        },
+        "visibility": "private"
+      },
+      {
+        "name": "merkle_index",
+        "type": {
+          "kind": "integer",
+          "sign": "unsigned",
+          "width": 32
+        },
+        "visibility": "private"
+      },
+      {
+        "name": "budget_cap_stroops",
+        "type": {
+          "kind": "integer",
+          "sign": "unsigned",
+          "width": 64
+        },
+        "visibility": "private"
+      },
+      {
+        "name": "spent_so_far_stroops",
+        "type": {
+          "kind": "integer",
+          "sign": "unsigned",
+          "width": 64
+        },
+        "visibility": "private"
+      },
+      {
+        "name": "per_tx_cap_stroops",
+        "type": {
+          "kind": "integer",
+          "sign": "unsigned",
+          "width": 64
+        },
+        "visibility": "private"
+      },
+      {
+        "name": "policy_salt",
+        "type": {
+          "kind": "array",
+          "length": 32,
+          "type": {
+            "kind": "integer",
+            "sign": "unsigned",
+            "width": 8
+          }
+        },
+        "visibility": "private"
+      },
+      {
+        "name": "policy_root",
+        "type": {
+          "kind": "array",
+          "length": 32,
+          "type": {
+            "kind": "integer",
+            "sign": "unsigned",
+            "width": 8
+          }
+        },
+        "visibility": "public"
+      },
+      {
+        "name": "spend_amount_stroops",
+        "type": {
+          "kind": "integer",
+          "sign": "unsigned",
+          "width": 64
+        },
+        "visibility": "public"
+      },
+      {
+        "name": "vendor_commitment",
+        "type": {
+          "kind": "array",
+          "length": 32,
+          "type": {
+            "kind": "integer",
+            "sign": "unsigned",
+            "width": 8
+          }
+        },
+        "visibility": "public"
+      },
+      {
+        "name": "nonce",
+        "type": {
+          "kind": "integer",
+          "sign": "unsigned",
+          "width": 64
+        },
+        "visibility": "public"
+      },
+      {
+        "name": "new_spend_commitment",
+        "type": {
+          "kind": "array",
+          "length": 32,
+          "type": {
+            "kind": "integer",
+            "sign": "unsigned",
+            "width": 8
+          }
+        },
+        "visibility": "public"
+      }
+    ],
+    "return_type": null,
+    "error_types": {
+      "2180171379935210613": {
+        "error_kind": "string",
+        "string": "Spend state commitment mismatch"
+      },
+      "7966373752165989980": {
+        "error_kind": "string",
+        "string": "Exceeds cumulative budget cap"
+      },
+      "10978031502103606053": {
+        "error_kind": "string",
+        "string": "Exceeds per-tx spend cap"
+      },
+      "12365039164058532627": {
+        "error_kind": "string",
+        "string": "Vendor invoice binding mismatch"
+      },
+      "12767106777662604067": {
+        "error_kind": "string",
+        "string": "Policy root mismatch"
+      },
+      "15617033967185512249": {
+        "error_kind": "string",
+        "string": "Spend amount must be positive"
+      }
+    }
+  },
+  "bytecode": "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",
+  "debug_symbols": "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",
+  "file_map": {
+    "53": {
+      "source": "use std::hash::blake2s;\n\nfn u64_to_be_bytes(val: u64) -> [u8; 8] {\n    let mut out: [u8; 8] = [0; 8];\n    let mut v = val;\n    for i in 0..8 {\n        out[7 - i] = (v & 0xff) as u8;\n        v = v >> 8;\n    }\n    out\n}\n\nfn hash_pair(left: [u8; 32], right: [u8; 32]) -> [u8; 32] {\n    let mut buf: [u8; 64] = [0; 64];\n    for i in 0..32 {\n        buf[i] = left[i];\n        buf[32 + i] = right[i];\n    }\n    blake2s(buf)\n}\n\nfn compute_merkle_root(leaf: [u8; 32], path: [[u8; 32]; 3], index: u32) -> [u8; 32] {\n    let mut current = leaf;\n    let mut idx = index;\n    for i in 0..3 {\n        let sibling = path[i];\n        if (idx & 1) == 0 {\n            current = hash_pair(current, sibling);\n        } else {\n            current = hash_pair(sibling, current);\n        }\n        idx = idx >> 1;\n    }\n    current\n}\n\nfn commit_policy(\n    merkle_root: [u8; 32],\n    budget_cap_stroops: u64,\n    per_tx_cap_stroops: u64,\n    policy_salt: [u8; 32],\n) -> [u8; 32] {\n    let mut buf: [u8; 80] = [0; 80];\n    let budget_bytes = u64_to_be_bytes(budget_cap_stroops);\n    let per_tx_bytes = u64_to_be_bytes(per_tx_cap_stroops);\n    for i in 0..32 {\n        buf[i] = merkle_root[i];\n        buf[48 + i] = policy_salt[i];\n    }\n    for i in 0..8 {\n        buf[32 + i] = budget_bytes[i];\n        buf[40 + i] = per_tx_bytes[i];\n    }\n    blake2s(buf)\n}\n\nfn commit_vendor_invoice(vendor_id: [u8; 32], nonce: u64) -> [u8; 32] {\n    let mut buf: [u8; 40] = [0; 40];\n    let nonce_bytes = u64_to_be_bytes(nonce);\n    for i in 0..32 {\n        buf[i] = vendor_id[i];\n    }\n    for i in 0..8 {\n        buf[32 + i] = nonce_bytes[i];\n    }\n    blake2s(buf)\n}\n\nfn commit_spend(total_spent: u64, policy_salt: [u8; 32]) -> [u8; 32] {\n    let mut buf: [u8; 40] = [0; 40];\n    let spent_bytes = u64_to_be_bytes(total_spent);\n    for i in 0..8 {\n        buf[i] = spent_bytes[i];\n    }\n    for i in 0..32 {\n        buf[8 + i] = policy_salt[i];\n    }\n    blake2s(buf)\n}\n\nfn main(\n    // Private witness inputs (never revealed to APIs, facilitators, or chain)\n    vendor_id: [u8; 32],\n    merkle_path: [[u8; 32]; 3],\n    merkle_index: u32,\n    budget_cap_stroops: u64,\n    spent_so_far_stroops: u64,\n    per_tx_cap_stroops: u64,\n    policy_salt: [u8; 32],\n    // Public inputs (verified by the ZK-Policy Firewall & anchored commitment)\n    policy_root: pub [u8; 32],\n    spend_amount_stroops: pub u64,\n    vendor_commitment: pub [u8; 32],\n    nonce: pub u64,\n    new_spend_commitment: pub [u8; 32],\n) {\n    // 1. Vendor must be non-zero and in the private allowlist Merkle tree\n    let merkle_root = compute_merkle_root(vendor_id, merkle_path, merkle_index);\n\n    // 2. Policy commitment must match the anchored public policy_root\n    let computed_policy = commit_policy(merkle_root, budget_cap_stroops, per_tx_cap_stroops, policy_salt);\n    assert(computed_policy == policy_root, \"Policy root mismatch\");\n\n    // 3. Per-transaction spend limits (nonzero and <= per_tx_cap)\n    assert(spend_amount_stroops > 0, \"Spend amount must be positive\");\n    assert(spend_amount_stroops <= per_tx_cap_stroops, \"Exceeds per-tx spend cap\");\n\n    // 4. Overflow-safe cumulative budget check\n    let next_spent_u128 = (spent_so_far_stroops as u128) + (spend_amount_stroops as u128);\n    assert(next_spent_u128 <= (budget_cap_stroops as u128), \"Exceeds cumulative budget cap\");\n    let next_spent = next_spent_u128 as u64;\n\n    // 5. Bind proof to exact x402 invoice vendor + nonce\n    let computed_vendor_comm = commit_vendor_invoice(vendor_id, nonce);\n    assert(computed_vendor_comm == vendor_commitment, \"Vendor invoice binding mismatch\");\n\n    // 6. Bind proof to monotonic cumulative spend state commitment\n    let computed_spend_comm = commit_spend(next_spent, policy_salt);\n    assert(computed_spend_comm == new_spend_commitment, \"Spend state commitment mismatch\");\n}\n",
+      "path": "C:\\Users\\Muhammad\\Desktop\\Hackathons\\stellar-zk-policy-firewall\\circuits\\agent_policy\\src\\main.nr",
+      "function_locations": [
+        {
+          "start": 65,
+          "name": "u64_to_be_bytes"
+        },
+        {
+          "start": 277,
+          "name": "hash_pair"
+        },
+        {
+          "start": 505,
+          "name": "compute_merkle_root"
+        },
+        {
+          "start": 957,
+          "name": "commit_policy"
+        },
+        {
+          "start": 1408,
+          "name": "commit_vendor_invoice"
+        },
+        {
+          "start": 1704,
+          "name": "commit_spend"
+        },
+        {
+          "start": 2467,
+          "name": "main"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "stellar-zk-policy-firewall",
+  "version": "1.0.0",
+  "description": "Aegis-402: ZK-Policy Agent Firewall on Stellar combining Noir UltraHonk proofs, x402 agent micropayments, and Soroban smart-account delegation.",
+  "type": "module",
+  "scripts": {
+    "compile:circuit": "node src/zk/compile-circuit.mjs",
+    "demo": "node src/demo.mjs",
+    "ui": "node src/dashboard-server.mjs",
+    "test": "node --test test/zk-firewall.test.mjs"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "noir",
+    "ultrahonk",
+    "x402",
+    "ai-agents",
+    "zero-knowledge"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@aztec/bb.js": "^5.3.0",
+    "@noir-lang/noir_js": "^1.0.0",
+    "@noir-lang/noir_wasm": "^1.0.0",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@x402/core": "^2.34.0",
+    "@x402/stellar": "^2.34.0",
+    "smart-account-kit": "^0.11.1"
+  }
+}

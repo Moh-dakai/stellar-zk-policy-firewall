@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-18T04:14:01.451Z",
+  "network": "stellar:testnet",
+  "nativeXlmSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "accounts": {
+    "agent": {
+      "publicKey": "GA435JICACTA7KHTCIHBXO3AHXDIU7SCXCMKZBVBIDLLNPGWTG5ERRV6",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GA435JICACTA7KHTCIHBXO3AHXDIU7SCXCMKZBVBIDLLNPGWTG5ERRV6"
+    },
+    "facilitator": {
+      "publicKey": "GATR6O4UGSB7UEJ7ZJDS2RUQHFLN2VAPELT22OFEEOIFPGTCIPVWUNIM",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GATR6O4UGSB7UEJ7ZJDS2RUQHFLN2VAPELT22OFEEOIFPGTCIPVWUNIM"
+    },
+    "merchant": {
+      "publicKey": "GAX5SNNVXFX7MCN2CLD2VTJFE42XFBIQKOCDAPOEIOWFGBOVSI6EJOSI",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GAX5SNNVXFX7MCN2CLD2VTJFE42XFBIQKOCDAPOEIOWFGBOVSI6EJOSI"
+    }
+  },
+  "policyAnchor": {
+    "policyRootHex": "2b2aef4ae29d964040182454f427b87c1e54cf2ce260fefeca17e77fb2ccf545",
+    "txHash": "62e14cfb18071adc45a7fecbd58944403ea5c0818521bdeba8c578d0b8932bdb",
+    "ledger": 6308714,
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/62e14cfb18071adc45a7fecbd58944403ea5c0818521bdeba8c578d0b8932bdb"
+  },
+  "scenarios": {
+    "scenario1Compliant": {
+      "status": 200,
+      "txHash": "c5bd209106abef2ee72c15d7715385c009110f051606d042f4eaff56ebd97f8e",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/c5bd209106abef2ee72c15d7715385c009110f051606d042f4eaff56ebd97f8e",
+      "proveMs": 2390,
+      "verifyMs": 718,
+      "proofBytes": 14656
+    },
+    "scenario2UnauthorizedVendor": {
+      "blocked": true,
+      "reason": "Policy violation: vendor \"GB26POYRUXT4RBLBAT35Y3UAPY2HHTHQ2ZFJSEWT4CZDSOXGCV2NYJM6\" is not in private allowlist"
+    },
+    "scenario3OverCap": {
+      "blocked": true,
+      "reason": "Circuit execution failed: Exceeds per-tx spend cap"
+    },
+    "scenario4Replay": {
+      "status": 403,
+      "firewall": "BLOCKED",
+      "reason": "Replay blocked: nonce \"1\" already spent or missing"
+    }
+  }
+}

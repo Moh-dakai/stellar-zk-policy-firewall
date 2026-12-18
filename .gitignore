@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+.testnet-wallets.json
+contracts/zk-policy-firewall/target/
+*.log
+.DS_Store
+Thumbs.db

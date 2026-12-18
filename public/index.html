@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aegis-402 — Stellar ZK-Policy Agent Firewall</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --border: #232d42;
+      --text: #e6edf7;
+      --muted: #8ea0bd;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --red: #f43f5e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162238 0%, var(--bg) 55%);
+      color: var(--text);
+      padding: 28px 20px 60px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .kv { font-size: 13px; margin: 8px 0; word-break: break-all; }
+    .kv span { color: var(--muted); display: block; font-size: 11px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #c7d7f0;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: #1a2438;
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+    button:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.primary { background: #0e7490; border-color: #22d3ee; }
+    button.danger { background: #3b1420; border-color: #fb7185; }
+    pre {
+      background: #080c13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #d6e4ff;
+      margin: 0;
+      max-height: 360px;
+    }
+    .audit-item {
+      border-top: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: 13px;
+    }
+    .audit-item:first-child { border-top: 0; padding-top: 0; }
+    .pill-ok { color: var(--green); font-weight: 700; }
+    .pill-block { color: var(--red); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Stellar Hacks: Full Orbit · Noir UltraHonk + x402 + Smart Account Guardrails</div>
+    <h1>Aegis-402 — ZK-Policy Agent Firewall</h1>
+    <p class="sub">Proves AI agent spend compliance in Zero Knowledge before signing or settling <code>@x402/stellar</code> payments on Stellar Testnet.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Onchain Policy Anchor (Testnet)</h2>
+        <div class="kv"><span>Policy Root (Private Allowlist + Caps Commitment)</span><code id="policyRoot">Loading...</code></div>
+        <div class="kv"><span>Anchor TX</span><span id="anchorTx">-</span></div>
+        <div class="kv"><span>Private Limits (Hidden from Chain &amp; Vendors)</span><code id="limits">-</code></div>
+      </div>
+      <div class="card">
+        <h2>Stellar Testnet Actors ($0 Friendbot)</h2>
+        <div class="kv"><span>Delegated Agent</span><code id="agentAddr">-</code></div>
+        <div class="kv"><span>Approved Merchant (x402 Payee)</span><code id="merchantAddr">-</code></div>
+        <div class="kv"><span>Rogue Vendor (Excluded from Merkle Tree)</span><code id="rogueAddr">-</code></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 20px;">
+      <h2>Interactive Live Scenarios</h2>
+      <div class="actions">
+        <button class="primary" onclick="runAction('/api/run/compliant', this)">1. Compliant x402 Pay (0.1 XLM Testnet)</button>
+        <button class="danger" onclick="runAction('/api/run/rogue-vendor', this)">2. Unauthorized Vendor Attack</button>
+        <button class="danger" onclick="runAction('/api/run/over-cap', this)">3. Over-Cap Attack (3.0 XLM)</button>
+        <button class="danger" onclick="runAction('/api/run/replay', this)">4. Replay Nonce Attack</button>
+      </div>
+      <pre id="output">Click a scenario above to execute live Noir UltraHonk proving and Stellar Testnet x402 settlement.</pre>
+    </div>
+
+    <div class="card">
+      <h2>Firewall Server Audit Log</h2>
+      <div id="auditLog">No requests recorded yet.</div>
+    </div>
+  </div>
+
+  <script>
+    async function refreshState() {
+      const res = await fetch('/api/state');
+      const s = await res.json();
+      document.getElementById('policyRoot').textContent = '0x' + s.policy.policyRootHex;
+      document.getElementById('anchorTx').innerHTML = `<a href="${s.policy.anchorExplorerUrl}" target="_blank" rel="noreferrer">${s.policy.anchorTxHash}</a>`;
+      document.getElementById('limits').textContent = `perTx=${Number(s.policy.perTxCapStroops)/1e7} XLM | budget=${Number(s.policy.budgetCapStroops)/1e7} XLM | spent=${Number(s.policy.spentSoFarStroops)/1e7} XLM`;
+      document.getElementById('agentAddr').innerHTML = `<a href="${s.accounts.agentExplorer}" target="_blank" rel="noreferrer">${s.accounts.agent}</a>`;
+      document.getElementById('merchantAddr').textContent = s.accounts.merchant;
+      document.getElementById('rogueAddr').textContent = s.accounts.rogueMerchant;
+
+      const auditEl = document.getElementById('auditLog');
+      if (!s.auditLog.length) {
+        auditEl.textContent = 'No server-side payment attempts logged yet.';
+      } else {
+        auditEl.innerHTML = s.auditLog.slice().reverse().map((item) => {
+          const cls = item.outcome === 'SETTLED' ? 'pill-ok' : 'pill-block';
+          const tx = item.txHash
+            ? ` · <a href="${item.explorerUrl}" target="_blank" rel="noreferrer">Testnet TX ${item.txHash.slice(0, 12)}...</a> (verify ${item.verifyMs}ms, ${item.proofBytes}B)`
+            : ` · ${item.reason}`;
+          return `<div class="audit-item"><span class="${cls}">${item.outcome}</span> · ${item.timestamp}${tx}</div>`;
+        }).join('');
+      }
+    }
+
+    async function runAction(path, btn) {
+      const buttons = document.querySelectorAll('button');
+      buttons.forEach((b) => (b.disabled = true));
+      const out = document.getElementById('output');
+      out.textContent = `Executing ${path}... (generating Noir UltraHonk proof / settling on Stellar Testnet)`;
+      try {
+        const res = await fetch(path, { method: 'POST' });
+        const json = await res.json();
+        out.textContent = JSON.stringify(json, null, 2);
+        await refreshState();
+      } catch (err) {
+        out.textContent = 'Request failed: ' + err.message;
+      } finally {
+        buttons.forEach((b) => (b.disabled = false));
+      }
+    }
+
+    refreshState();
+  </script>
+</body>
+</html>
